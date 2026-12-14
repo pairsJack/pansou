@@ -95,6 +95,7 @@ type GlobalBufferStats struct {
 	TotalOperationsBuffered int64 // 总缓冲操作数
 	TotalOperationsMerged   int64 // 总合并操作数
 	TotalDataMerged         int64 // 总合并数据大小
+	MemoryUsage             int64 // 内存使用量；原子字段放在结构体前部以保证32位ARM对齐
 
 	// 效率统计
 	AverageCompressionRatio float64       // 平均压缩比例
@@ -104,7 +105,6 @@ type GlobalBufferStats struct {
 	// 性能统计
 	LastCleanupTime  time.Time     // 最后清理时间
 	CleanupFrequency time.Duration // 清理频率
-	MemoryUsage      int64         // 内存使用量
 }
 
 // NewGlobalBufferManager 创建全局缓冲区管理器
