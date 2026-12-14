@@ -1,3 +1,5 @@
+//go:build !arm
+
 package json
 
 import (
@@ -36,7 +38,7 @@ func MarshalString(v interface{}) (string, error) {
 	return string(bytes), nil
 }
 
-// UnmarshalString 反序列化JSON字符串到对象
+// UnmarshalString 反序列化JSON字符串
 func UnmarshalString(str string, v interface{}) error {
 	return API.Unmarshal([]byte(str), v)
 }

@@ -8,7 +8,7 @@ import (
 )
 
 // 项目约定：业务代码一律使用 pansou/util/json，不要直接 import encoding/json，
-// 以保证序列化行为统一由本封装的 sonic 配置决定（UseNumber/EscapeHTML 等）。
+// 以保证序列化行为统一由本封装的平台适配配置决定（UseNumber/EscapeHTML 等）。
 //
 // 这个用例是约定的机械守卫：新增调用点若绕过封装会直接失败，而不是等到某天
 // 两种实现的差异（例如同层同名 tag 的取舍、大整数精度）在线上暴露出来。
@@ -21,7 +21,9 @@ func TestNoDirectEncodingJSONOutsideWrapper(t *testing.T) {
 		t.Fatal(err)
 	}
 	allowed := map[string]bool{
-		filepath.Join("util", "json", "adapter.go"): true,
+		filepath.Join("util", "json", "adapter.go"):     true,
+		filepath.Join("util", "json", "adapter_arm.go"): true,
+		filepath.Join("util", "json", "json_arm.go"):    true,
 		// 本文件自身要在源码里写出被禁的导入路径，故排除
 		filepath.Join("util", "json", "no_stdlib_json_test.go"): true,
 	}
