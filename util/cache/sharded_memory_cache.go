@@ -28,18 +28,18 @@ type cleanupTarget interface {
 
 // 分片内存缓存项
 type shardedMemoryCacheItem struct {
+	lastUsed     int64 // 使用原子操作的时间戳；放在首字段以保证32位ARM上的64位对齐
 	data         []byte
 	expiry       time.Time
-	lastUsed     int64 // 使用原子操作的时间戳
 	lastModified time.Time
 	size         int
 }
 
 // 单个分片
 type memoryCacheShard struct {
+	currSize int64 // 放在首字段以保证32位ARM上的64位原子操作对齐
 	items    map[string]*shardedMemoryCacheItem
 	mutex    sync.RWMutex
-	currSize int64
 }
 
 // 分片内存缓存
